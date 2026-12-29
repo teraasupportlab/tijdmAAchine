@@ -1,0 +1,32 @@
+header .uitleg,figure .uitleg{background:#ffcf80;color:#14282a;font-weight:700}
+header .uitleg:hover,figure .uitleg:hover{background:#ffe5b8}
+figure.metles img{height:248px}
+figure .uitleg{font-size:15px;cursor:pointer;margin-top:8px;padding:7px;border-radius:6px}
+nav button.leerpunt b{color:#ffd084}
+nav button.leerpunt:after{border-color:#ffce80}
+dialog:has(#les){padding:15px 20px;width:min(960px,98vw);max-width:98vw;max-height:98dvh;overflow:auto}
+#les button{float:none}#les h2{font-size:26px;margin:0}
+.leskop{display:flex;align-items:center;gap:15px;height:40px}
+.opstelling{display:grid;grid-template-columns:55% 45%;align-items:center;margin:10px 0;min-height:312px}
+#prent{background:radial-gradient(ellipse at center,#174449,#061b22);border-radius:8px;border:1px solid #396064;overflow:hidden}
+#prent svg{width:100%;display:block;font-family:system-ui,sans-serif}
+#verhaal{padding:0 3px 0 22px}
+#sommen,.balk,#stippen{display:flex;gap:8px;align-items:center}
+#sommen button{border:1px solid #55757a;border-radius:5px;font-size:15px;padding:6px 12px}
+#sommen button[aria-pressed=true]{color:#102a31;background:#8be2ce;border-color:#8be2ce;font-weight:bold}
+#vervolg h3{font:normal 26px/1.1 Georgia;color:#ffcf80;margin:15px 0 8px}
+#vervolg p{margin:0 0 10px;font-size:17px}
+#vervolg strong{font-size:16px;display:block;color:#9be1d2;line-height:1.35}
+.balk{border-top:1px solid #527474;padding-top:12px}
+.balk .btn{width:123px;padding:9px}
+.balk button:disabled{opacity:.42;cursor:default}
+#stippen{margin:auto;gap:2px}
+#stippen button{padding:9px 5px}
+#stippen button:before{content:'';display:block;width:34px;height:6px;border-radius:5px;background:#486666}
+#stippen button[aria-pressed=true]:before{background:#ffc778}
+#stippen button:hover:before{background:#88decb}
+.rekengids img{width:65px;height:60px;object-fit:contain}
+.rekengids button{padding:10px}
+@media(max-width:850px){.opstelling{grid-template-columns:50% 50%}#vervolg p{font-size:16px}#verhaal{padding:0 0 0 12px}}
+@media(max-width:710px){figure.metles img{height:170px}dialog:has(#les){padding:10px 12px}.leskop{display:block;height:auto}.leskop small{font-size:11px}#les h2{font-size:21px}.opstelling{display:block;min-height:0}#verhaal{padding:10px 0 0}#sommen{justify-content:center}#sommen button{padding:5px 9px}#vervolg h3{font-size:22px;margin-top:12px}#vervolg p,#vervolg strong{font-size:15px}.balk{flex-wrap:wrap;justify-content:space-between;gap:2px;position:sticky;bottom:-10px;background:#0d2b31;padding:2px 0 10px}.balk .line,.balk .btn{font-size:14px;padding:7px 8px;width:auto}#stippen{order:-1;width:100%;justify-content:center}.rekengids{grid-template-columns:1fr}#les{padding-bottom:0}header button.uitleg{font-size:12px;padding:5px 3px}}
+@media(max-width:405px){header:has(.uitleg) button:first-child{display:none}header:has(.uitleg){justify-content:space-between}}

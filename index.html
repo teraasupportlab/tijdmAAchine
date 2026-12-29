@@ -48,7 +48,7 @@ button:focus-visible{outline:2px solid #ffc773;outline-offset:2px}
 @media(max-width:940px){.home .paths button{padding:10px;gap:6px}.home .paths b{font-size:15px}.paths button:after{display:none}.home #guide img{max-width:95%;object-fit:contain}nav button{min-width:110px}}
 @media(max-width:710px){.home{padding:0 0 15px}main.home section{height:auto}.home #guide{height:240px}.home #guide img{height:202px}.home header{font-size:11px;letter-spacing:0;padding:0 12px}.home article{text-align:center}.intro h1{font-size:38px}.intro p{font-size:16px;margin:10px 0 16px}.intro .paths{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home .paths button{display:block;text-align:center;padding:9px 0}.home .paths svg{height:28px}.home .paths b{font-size:clamp(13px,4vw,16px)}#stat{display:none}header .line{font-size:12px;padding:6px 4px}figure img{height:190px}nav button{min-width:105px}header{height:50px}header button:first-child{font-size:16px}.home header button:first-child{font-size:20px}}
 @media(max-width:355px){header button:first-child{font-size:14px}header button+button,header .line{font-size:11px;padding:5px 3px}}
-</style>
+</style><link rel="stylesheet" href="rekenen.css">
 <main><header></header>
 <section></section><footer><button aria-label="Vorige" onclick="step(-1)">‹</button><nav aria-label="Tijdlijn"></nav><button aria-label="Volgende" onclick="step(1)">›</button></footer></main>
 <dialog><button class="line" onclick="box.close()">Sluiten ×</button><div id="body"></div></dialog>
@@ -73,7 +73,7 @@ function start(k){
  if(r!==-1)return;
  r=k;main.className='';foot.hidden=false;
  const [label,ids]=routes[r];
- head.innerHTML=brand+'<span id="stat"></span><button class="line" onclick="menu()">Hoofdmenu</button>'+(r===1?'<button onclick="film()">Film</button>':'')+'<button onclick="sources()">Bronnen</button>';
+ head.innerHTML=brand+'<span id="stat"></span><button class="line" onclick="menu()">Hoofdmenu</button>'+(r===0?'<button class="uitleg" onclick="overzicht()">Zo werkt het</button>':'')+(r===1?'<button onclick="film()">Film</button>':'')+'<button onclick="sources()">Bronnen</button>';
  nav.setAttribute('aria-label',label);
  ids.forEach((id,pos)=>{const a=objects[id],b=document.createElement('button');b.innerHTML=a[1]+'<b>'+a[0]+'</b>';b.title=a[2];b.onclick=()=>show(pos);nav.append(b)});
  show(0)
@@ -83,13 +83,13 @@ function show(pos){
  const [label,ids]=routes[r];i=ids[pos];const o=objects[i];
  document.querySelector('#stat').textContent=label+' · '+(pos+1)+' / '+ids.length;
  foot.firstElementChild.disabled=pos===0;foot.lastElementChild.disabled=pos===ids.length-1;
- Array.from(nav.children).forEach((b,j)=>{b.className=j===pos?'on':'';b.setAttribute('aria-pressed',j===pos)});
+ Array.from(nav.children).forEach((b,j)=>{b.className=(j===pos?'on ':'')+(les[ids[j]]?'leerpunt':'');b.setAttribute('aria-pressed',j===pos)});
  const active=nav.children[pos];nav.scrollLeft=active.offsetLeft-nav.firstElementChild.offsetLeft+(active.offsetWidth-nav.clientWidth)/2;
- stage.innerHTML='<figure><button onclick="zoom()"><img src="assets/'+o[15]+'.webp" alt="'+o[2]+'"><span>+ Vergroot</span></button></figure><article aria-live="polite"><small>'+o[1]+' &nbsp; / &nbsp; '+o[3]+'</small><h2>'+o[2]+'</h2><p>'+o[4]+'</p><div class="spec"><div>'+o[5]+'<b>'+o[6]+'</b></div><div>'+o[7]+'<b>'+o[8]+'</b></div></div><div class="row"><button class="btn" onclick="tell()">AAbraham vertelt</button><button class="line" onclick="compare()">Toen en nu</button></div></article>';
+ stage.innerHTML='<figure class="'+(les[i]?'metles':'')+'"><button onclick="zoom()"><img src="assets/'+o[15]+'.webp" alt="'+o[2]+'"><span>+ Vergroot</span></button>'+(les[i]?'<button class="uitleg" onclick="kiesLes(i)">Zo werkt het · 5 stappen</button>':'')+'</figure><article aria-live="polite"><small>'+o[1]+' &nbsp; / &nbsp; '+o[3]+'</small><h2>'+o[2]+'</h2><p>'+o[4]+'</p><div class="spec"><div>'+o[5]+'<b>'+o[6]+'</b></div><div>'+o[7]+'<b>'+o[8]+'</b></div></div><div class="row"><button class="btn" onclick="tell()">AAbraham vertelt</button><button class="line" onclick="compare()">Toen en nu</button></div></article>';
  window.scrollTo(0,0)
 }
 function step(d){if(r>=0)show(routes[r][1].indexOf(i)+d)}
-function welcome(){pop('<img class="mini" src="assets/AAbraham.png" alt=""><small>AAbraham vertelt</small><h2>Op reis door de tijd</h2><p>Kies een van de vier tijdlijnen. Je begint bij het oudste apparaat. Reis met de pijlen of kies een apparaat op de balk onderaan. Op je telefoon kun je de balk opzij vegen.</p><p>Tik op de foto om in te zoomen. Met <b>AAbraham vertelt</b> lees je mijn verhaal. Bij <b>Toen en nu</b> ontdek je wat er veranderd is.</p><p>Wil je wisselen van onderwerp? Ga dan terug naar het <b>Hoofdmenu</b>.</p>')}
+function welcome(){pop('<img class="mini" src="assets/AAbraham.png" alt=""><small>AAbraham vertelt</small><h2>Op reis door de tijd</h2><p>Kies een van de vier tijdlijnen. Je begint bij het oudste apparaat. Reis met de pijlen of kies een apparaat op de balk onderaan. Op je telefoon kun je de balk opzij vegen.</p><p>Tik op de foto om in te zoomen. Met <b>AAbraham vertelt</b> lees je mijn verhaal. Bij <b>Toen en nu</b> ontdek je wat er veranderd is.</p><p>Bij Rekenmachines kun je via <b>Zo werkt het</b> vier rekenhulpmiddelen in actie zien.</p><p>Wil je wisselen van onderwerp? Ga dan terug naar het <b>Hoofdmenu</b>.</p>')}
 function pop(s){if(box.open)box.close();document.querySelector('#body').innerHTML=s;box.showModal();box.scrollTop=0}
 function zoom(){pop('<img class="large" src="assets/'+objects[i][15]+'.webp" alt="'+objects[i][2]+'">')}
 function tell(){pop('<img class="mini" src="assets/AAbraham.png" alt=""><small>AAbraham vertelt</small><h2>'+objects[i][2]+'</h2><p>'+objects[i][9]+'</p>')}
@@ -98,4 +98,4 @@ function link(url,t){return '<a target="_blank" rel="noopener" href="'+url+'">'+
 function film(){pop('<small>Filmzaal · Engels</small><h2>Januari 2007</h2><p>Steve Jobs laat de eerste iPhone zien. Let op de reacties uit de zaal wanneer hij met zijn vingers over het scherm beweegt.</p>'+link('https://www.youtube.com/watch?v=EHWRkuDlNOE','Bekijk de presentatie op YouTube')+'<p>Voor de film heb je internet nodig.</p>')}
 function sources(){let j=i,o=objects[j];pop('<small>Collectie / '+o[1]+'</small><h2>'+o[2]+'</h2>'+link('https://en.wikipedia.org/wiki/'+o[11],'Achtergrond en specificaties')+(r===2?'<br>'+link('https://www.computerhistory.org/timeline/computers/','Computer History Museum'):'')+'<br>'+([null,null,'https://www.ibm.com/history/system-360',null,'https://www.computerhistory.org/revolution/personal-computers/17/298/1179',null,'https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/',null,'https://www.raspberrypi.com/news/raspberry-pi-ai-kit-available-now-at-70/'][j]?link(({2:'https://www.ibm.com/history/system-360',4:'https://www.computerhistory.org/revolution/personal-computers/17/298/1179',6:'https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/',8:'https://www.raspberrypi.com/news/raspberry-pi-ai-kit-available-now-at-70/'})[j],'Meer over de techniek'):'')+'<p>Beeld van '+o[13]+' · '+link('https://commons.wikimedia.org/wiki/File:'+o[12],'Wikimedia Commons')+'<br>'+(o[14]==='zero'?link('https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0'):o[14]==='FAL'?link('https://artlibre.org/licence/lal/en/','Free Art License') :o[14]?link('https://creativecommons.org/licenses/'+o[14]+'/','CC '+o[14].toUpperCase().replaceAll('/',' ')):'Publiek domein')+' · Omgezet naar WebP. Dezelfde licentie geldt voor deze weergave.</p><p>De tijdlijn vermeldt het introductiejaar of een periode van gebruik. De foto kan een latere uitvoering tonen.</p>')}
 document.addEventListener('keydown',e=>{if(!box.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}});menu()
-</script></html>
+</script><script src="rekenen.js"></script></html>
